@@ -1,19 +1,15 @@
-import { CTASection } from "../components/CTASection";
-import { FeaturedProjects } from "../components/FeaturedProjects";
-import { HeroSection } from "../components/HeroSection";
-import { ServicesOverview } from "../components/ServicesOverview";
-import { StatsSection } from "../components/StatsSection";
-import { TestimonialsSection } from "../components/TestimonialsSection";
+import { Hero } from "../landing/Hero";
+import { Walk } from "../landing/Walk";
+import { Joined, Survey, Voices, Work } from "../landing/Sections";
+import "../landing/landing.css";
 
-export const HomePage = () => {
-  return (
-    <>
-      <HeroSection />
-      <StatsSection />
-      <ServicesOverview />
-      <FeaturedProjects />
-      <TestimonialsSection />
-      <CTASection />
-    </>
-  );
-};
+export const HomePage = () => (
+  <div className="sf">
+    <Hero />
+    <Walk />
+    <Joined />
+    <Work />
+    <Voices />
+    <Survey />
+  </div>
+);

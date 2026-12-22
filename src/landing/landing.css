@@ -1,0 +1,275 @@
+.sf { color: var(--text); background: var(--ink); font-family: var(--font); }
+.sf h1, .sf h2 { font-weight: 800; font-stretch: 116%; letter-spacing: -0.022em; line-height: 1.02; text-wrap: balance; }
+.sf h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); }
+.sf p { line-height: 1.55; text-wrap: pretty; }
+
+.sf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.sf-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px; background: var(--teal); color: var(--ink); font-weight: 750; font-size: 1.05rem; border-radius: 4px; transition: background 0.2s, transform 0.35s var(--out); }
+.sf-btn:hover { background: #fff; transform: translateY(-3px); }
+.sf-btn:active { transform: translateY(0); }
+.sf-btn.dark { background: var(--ink); color: #fff; }
+.sf-btn.dark:hover { background: #fff; color: var(--ink); }
+.sf-phone { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-size: 1.35rem; font-weight: 800; color: var(--yellow); }
+.sf-phone svg { animation: sf-ring 5s 2.5s infinite; }
+.sf-link { font-weight: 700; color: var(--teal); padding: 10px 0; border-bottom: 2px solid currentColor; }
+.sf-link:hover { color: #fff; }
+
+/* Hero */
+.sf-hero { height: 175svh; }
+.sf-hero.still { height: 100svh; }
+.sf-hero-stage { --x: 74%; --y: 50%; --r: 0px; --p: 0; position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: hidden; }
+.sf-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scaleX(-1); }
+.sf-hero-lens { position: absolute; inset: 0; clip-path: circle(var(--r) at var(--x) var(--y)); will-change: clip-path; }
+.sf-hero-ring { position: absolute; left: 0; top: 0; width: calc(var(--r) * 3); height: calc(var(--r) * 3); transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)); overflow: visible; fill: none; stroke: var(--teal); stroke-width: 7; pointer-events: none; opacity: calc(1 - var(--p) * 2.2); }
+.sf-hero-ring path { stroke-width: 17; stroke-linecap: round; }
+.sf-hero-copy { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 64px; pointer-events: none; opacity: calc(1.5 - var(--p) * 3.4); transform: translateY(calc(var(--p) * -90px)); }
+.sf-hero-copy a { pointer-events: auto; }
+.sf-hero h1 { font-size: clamp(2.5rem, 6.3vw, 6.1rem); font-stretch: 122%; }
+.sf-rise { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.sf-rise > span { display: block; animation: sf-up 1.1s var(--out) both; }
+.sf-hero-copy > p { max-width: 34ch; margin: 24px 0 30px; font-size: clamp(1.05rem, 1.5vw, 1.3rem); color: #dcecee; animation: sf-in 0.9s 0.65s var(--out) both; }
+.sf-hero-copy .sf-actions { animation: sf-in 0.9s 0.8s var(--out) both; }
+@media (max-width: 899px) {
+  .sf-hero-img { object-position: 22% 50%; }
+  .sf-hero-stage > .sf-hero-img { filter: brightness(0.55); }
+  .sf-hero-copy { justify-content: flex-end; padding-bottom: 40px; }
+  .sf-hero-copy > p { margin: 16px 0 20px; }
+}
+
+/* The walk */
+.sf-walk { position: relative; background: var(--ink); }
+.sf-walk-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.sf-walk-stage svg { display: block; width: 100%; height: 100%; }
+.sf-walk-bar { position: absolute; left: 0; right: 0; top: 64px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.sf-walk-bar i { height: 4px; background: var(--rule); position: relative; overflow: hidden; }
+.sf-walk-bar i::after { content: ""; position: absolute; inset: 0; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--out); }
+.sf-walk-bar i.on::after { transform: scaleX(1); }
+.sf-walk-steps { position: relative; margin-top: -100svh; pointer-events: none; }
+.sf-step { min-height: 100svh; display: flex; align-items: center; padding-top: 64px; }
+.sf-step-text { max-width: 480px; margin-bottom: 20svh; pointer-events: auto; }
+.sf-step-text p { margin-top: 16px; font-size: 1.2rem; color: var(--soft); }
+.sf-card { width: min(410px, 34vw); position: relative; border: 2px solid var(--rule); background: var(--panel); transition: border-color 0.4s; pointer-events: auto; }
+.sf-card.now { border-color: var(--teal); }
+.sf-card h3 { position: absolute; z-index: 1; left: -2px; top: -26px; padding: 12px 40px 12px 20px; font-size: 1.3rem; font-weight: 800; font-stretch: 108%; line-height: 1.15; background: var(--rule); color: var(--text); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%); transition: background 0.4s, color 0.4s; }
+.sf-card.now h3 { background: var(--teal); color: var(--ink); }
+.sf-card-photo { aspect-ratio: 4 / 3; overflow: hidden; }
+.sf-card-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.22); filter: grayscale(1) brightness(0.45); transition: transform 1.5s var(--out), filter 0.9s; }
+.sf-card.now img { transform: none; filter: none; }
+.sf-card-body { padding: 20px 22px 24px; }
+.sf-card-body strong { font-weight: 700; color: var(--teal); }
+.sf-card-body p { margin-top: 8px; color: #cfe0e3; }
+@media (max-width: 899px) {
+  .sf-step { align-items: flex-end; padding-bottom: 20px; }
+  .sf-step-text { max-width: none; margin-bottom: 0; padding-bottom: 28px; }
+  .sf-card { width: 100%; max-width: 520px; margin-inline: auto; }
+  .sf-card h3 { font-size: 1.15rem; }
+  .sf-card-photo { aspect-ratio: 21 / 9; }
+  .sf-card-body { padding: 14px 18px 18px; }
+}
+
+/* The drawing */
+.hotel { --line: #5f8791; stroke-linecap: round; stroke-linejoin: round; font-family: var(--font); }
+.hotel path, .hotel rect, .hotel circle { stroke-width: 1.4; }
+.hotel .stars circle { fill: #7fb0b8; animation: sf-twinkle 3.4s infinite; }
+.hotel .earth { fill: #071016; }
+.hotel .ground { stroke: var(--line); fill: none; stroke-width: 2; }
+.hotel .palm path { fill: none; stroke: #2c6660; stroke-width: 3; }
+.hotel .palm .fronds { transform-origin: 2px -132px; animation: sf-sway 5s ease-in-out infinite alternate; }
+.hotel .line { fill: none; stroke: var(--line); transition: stroke 0.6s; }
+.hotel .fill { fill: var(--deep); }
+.hotel .thin { stroke-width: 1; }
+.hotel .faint { opacity: 0.45; }
+.hotel .wall { fill: #0e222b; stroke: var(--line); }
+.hotel .edge { fill: #14303b; }
+.hotel .shell { fill: var(--deep); }
+.hotel .slab { fill: none; stroke: #24505c; stroke-width: 8; stroke-linecap: butt; }
+.hotel .room { fill: #0a171e; transition: fill 0.9s; }
+.hotel .door { fill: #17333d; stroke: var(--line); }
+.hotel .num { fill: #9fc3ca; font-size: 11px; font-weight: 700; text-anchor: middle; }
+.hotel .num.small { font-size: 8px; }
+.hotel .knob { fill: var(--line); }
+.hotel .hotelsign { fill: #35616b; font-size: 34px; font-weight: 850; font-stretch: 125%; letter-spacing: 0.16em; transition: fill 1s; }
+.hotel.all .hotelsign { fill: var(--teal); }
+.hotel .device { fill: #1c3f4a; stroke: var(--line); transition: fill 0.5s, stroke 0.5s; }
+.hotel .led { fill: #2b515b; transition: fill 0.4s; }
+.hotel .pendant { fill: var(--lamp); stroke: none; }
+.hotel .lobby { fill: #2b2418; }
+.hotel .person { fill: #6d99a3; }
+.hotel .desk { fill: #3a2d1a; stroke: #a07d47; }
+.hotel .beyond { fill: #0a171e; transition: fill 0.8s 0.5s; }
+.hotel .card { fill: #fff; stroke: none; }
+.hotel .on .device { fill: var(--teal); stroke: var(--teal); }
+.hotel .on .led { fill: var(--yellow); }
+
+.hotel .beacon { fill: #243f47; }
+.hotel .sys-1.on .beacon { fill: var(--yellow); }
+.hotel .sys-1.now .beacon { animation: sf-blink 0.7s steps(2) infinite; }
+.hotel .gate { transform: translateX(0); transition: transform 2.4s cubic-bezier(0.6, 0, 0.2, 1); }
+.hotel .sys-1.now .gate, .hotel.all .gate { transform: translateX(-146px); }
+
+.hotel .insulator { fill: #dfeff1; }
+.hotel .fence-wire { fill: none; stroke: #45707b; }
+.hotel .zap { fill: none; stroke: transparent; stroke-dasharray: 16 84; stroke-dashoffset: 116; stroke-width: 2; }
+.hotel .on .zap { stroke: #c9fffb; animation: sf-zap 1.5s linear infinite; }
+.hotel .sign path { fill: #33424a; stroke: none; }
+.hotel .on .sign path { fill: var(--yellow); }
+.hotel .sign path.bolt { fill: var(--ink); }
+
+.hotel .cone { fill: var(--teal); opacity: 0; transition: opacity 0.8s; }
+.hotel .on .cone { opacity: 0.09; }
+.hotel .now .cone { opacity: 0.24; }
+.hotel .sweep { transform-origin: 524px 158px; }
+.hotel .on .sweep { animation: sf-sweep 5s ease-in-out infinite alternate; }
+.hotel .boxes { opacity: 0; }
+.hotel .boxes path { fill: none; stroke: var(--yellow); stroke-width: 2; }
+.hotel .now .boxes { opacity: 1; animation: sf-lock 2.5s var(--out) infinite; transform-origin: 365px 526px; }
+
+.hotel .swing { transform-box: fill-box; transform-origin: 0 50%; transition: transform 1s 0.7s cubic-bezier(0.6, 0, 0.2, 1); }
+.hotel .now .swing, .hotel.all .swing { transform: scaleX(0.22) skewY(-9deg); }
+.hotel .now .beyond, .hotel.all .beyond { fill: var(--lamp); }
+.hotel .now .beyond.cool, .hotel.all .beyond.cool { fill: #bff6f2; }
+.hotel .faceicon { fill: var(--ink); }
+.hotel .scan { stroke: transparent; stroke-width: 1.6; }
+.hotel .now .scan { stroke: var(--yellow); animation: sf-scan 1.1s ease-in-out infinite alternate; }
+
+.hotel .on .hall { fill: #0d2a30; }
+.hotel .waves path { fill: none; stroke: var(--teal); stroke-width: 2.4; opacity: 0; }
+.hotel .on .waves path { animation: sf-wave 2.2s infinite; }
+.hotel .tap { opacity: 0; }
+.hotel .now .tap { opacity: 1; animation: sf-tap 1.5s 0.5s ease-in-out both; }
+.hotel .sys-6 .swing { transition-delay: 1.5s; }
+
+.hotel .guest { fill: #0a171e; }
+.hotel .sys-7.on .guest { fill: #6b4a22; }
+.hotel .pillow { fill: #dbe9eb; }
+.hotel .lampstand { fill: #24505c; }
+.hotel .lampglow { fill: var(--lamp); opacity: 0; transition: opacity 0.7s 0.3s; }
+.hotel .on .lampstand { fill: var(--lamp); stroke: var(--lamp); }
+.hotel .on .lampglow { opacity: 0.5; }
+.hotel .sys-7 .card { transform: translateY(-34px); opacity: 0; transition: transform 0.7s var(--out), opacity 0.3s; }
+.hotel .sys-7.on .card { transform: none; opacity: 1; }
+.hotel .breeze path { fill: none; stroke: #d9fbf9; stroke-width: 1.8; stroke-dasharray: 8 12; opacity: 0; }
+.hotel .on .breeze path { opacity: 1; animation: sf-breeze 1s linear infinite; }
+
+.hotel .screen { fill: #05090c; stroke: var(--line); }
+.hotel .on .screen { fill: var(--teal); }
+.hotel .picture { opacity: 0; transition: opacity 0.5s 0.3s; }
+.hotel .picture path { fill: #075c62; stroke: none; }
+.hotel .picture circle { fill: var(--yellow); }
+.hotel .on .picture { opacity: 1; }
+.hotel .dish { fill: #1c3f4a; }
+.hotel .signal path { fill: none; stroke: transparent; stroke-width: 2.4; }
+.hotel .on .signal path { stroke: var(--yellow); animation: sf-blink 1.2s infinite; }
+.hotel .on .signal path + path { animation-delay: 0.3s; }
+
+.hotel .led.lit { fill: var(--teal); animation: sf-led 1.1s steps(2) infinite; }
+.hotel .wire path { fill: none; stroke-width: 2.4; }
+.hotel .wire-run { stroke: var(--teal-dim); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s 0.3s ease-in-out; }
+.hotel .on .wire-run { stroke-dashoffset: 0; }
+.hotel .wire-pulse { stroke: #9ffaf4; stroke-dasharray: 5 95; stroke-dashoffset: 105; opacity: 0; }
+.hotel .on .wire-pulse { opacity: 1; animation: sf-pulse 2.6s 1.8s linear infinite; }
+.hotel .ping circle { fill: none; stroke: var(--yellow); stroke-width: 2; opacity: 0; }
+.hotel .ping.now circle { animation: sf-ping 2.2s var(--out) infinite; }
+.hotel .ping.now circle + circle { animation-delay: 0.6s; }
+
+.hotel .traveller { transition: transform 1.7s cubic-bezier(0.5, 0, 0.2, 1); }
+.hotel .traveller .body { fill: #fff; animation: sf-walk 0.5s ease-in-out infinite alternate; }
+.hotel .traveller .body path { stroke: #fff; stroke-width: 2; }
+.hotel .blanket { fill: #177f86; stroke: none; opacity: 0; transition: opacity 0.5s; }
+.hotel .blanket.on { opacity: 1; transition-delay: 1.3s; }
+.hotel .bag { transition: opacity 0.4s; }
+.hotel .bag rect { fill: var(--yellow); }
+.hotel .bag path { fill: none; stroke: var(--yellow); stroke-width: 2; }
+.hotel .asleep .bag { opacity: 0; }
+.hotel .asleep .body { animation-duration: 2.4s; }
+
+/* Behind the wall */
+.sf-joined { display: grid; background: var(--deep); }
+.sf-joined-photo { overflow: hidden; min-height: 340px; position: relative; }
+.sf-joined-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sf-joined-list { padding: clamp(56px, 8vw, 130px) clamp(18px, 5vw, 80px); align-self: center; }
+.sf-joined ul { margin-top: 44px; }
+.sf-joined li { position: relative; padding: 20px 0; font-size: clamp(1.15rem, 1.9vw, 1.6rem); font-weight: 650; }
+.sf-joined li i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--teal); transform-origin: left; }
+.sf-joined li span { display: block; }
+@media (min-width: 900px) { .sf-joined { grid-template-columns: 1fr 1.15fr; } }
+
+/* Work */
+.sf-work { padding-block: clamp(80px, 10vw, 150px); }
+.sf-work-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.sf-work-head h2 { max-width: 15ch; }
+.sf-work-grid { display: grid; gap: 40px 28px; margin-top: 52px; }
+.sf-shot-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+.sf-shot-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--out); }
+.sf-shot-photo svg { position: absolute; inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); fill: none; stroke: var(--yellow); transform: scale(1.25); opacity: 0; transition: transform 0.6s var(--out), opacity 0.3s; }
+.sf-shot-photo path { stroke-width: 3; vector-effect: non-scaling-stroke; }
+.sf-shot:hover img { transform: scale(1.06); }
+.sf-shot:hover svg { transform: none; opacity: 1; }
+.sf-shot figcaption { display: grid; gap: 4px; margin-top: 16px; color: var(--soft); }
+.sf-shot strong { font-size: 1.2rem; font-weight: 750; color: var(--text); }
+@media (min-width: 800px) {
+  .sf-work-grid { grid-template-columns: 1.5fr 1fr; }
+  .sf-shot:first-child { grid-row: span 2; }
+  .sf-shot:first-child figure { display: flex; flex-direction: column; height: 100%; }
+  .sf-shot:first-child .sf-shot-photo { flex: 1; aspect-ratio: auto; }
+}
+.sf-counts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 24px; margin-top: 90px; }
+.sf-counts div { display: flex; flex-direction: column; }
+.sf-counts dd { font-size: clamp(3rem, 7vw, 6rem); font-weight: 850; font-stretch: 118%; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--teal); }
+.sf-counts dt { margin-top: 10px; color: var(--soft); }
+@media (min-width: 800px) { .sf-counts { grid-template-columns: repeat(4, 1fr); } }
+
+/* Clients */
+.sf-voices { padding-bottom: clamp(80px, 10vw, 150px); }
+.sf-voices-grid { display: grid; gap: 44px; margin-top: 48px; }
+.sf-voices figure { display: flex; flex-direction: column; height: 100%; }
+.sf-voices blockquote { font-size: 1.22rem; line-height: 1.5; font-weight: 500; margin-bottom: 26px; }
+.sf-voices blockquote::before { content: "\201C"; }
+.sf-voices blockquote::after { content: "\201D"; }
+.sf-voices figcaption { display: flex; align-items: center; gap: 14px; margin-top: auto; font-size: 0.95rem; color: var(--soft); }
+.sf-voices img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.sf-voices strong { display: block; color: var(--text); font-size: 1.05rem; }
+.sf-voices-grid > div { height: 100%; }
+@media (min-width: 900px) { .sf-voices-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Survey */
+.sf-survey { background: var(--teal); color: var(--ink); padding-block: clamp(80px, 9vw, 130px); }
+.sf-survey h2 { font-size: clamp(2.4rem, 6vw, 5.2rem); }
+.sf-survey p { max-width: 50ch; margin-top: 18px; font-size: 1.2rem; font-weight: 500; }
+.sf-picks { display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0; }
+.sf-picks button { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 20px 0 16px; border: 2px solid var(--ink); border-radius: 4px; font-size: 1.08rem; font-weight: 700; transition: background 0.2s, color 0.2s, transform 0.35s var(--out); }
+.sf-picks button:hover { transform: translateY(-3px); }
+.sf-picks button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.sf-picks button[aria-pressed="true"] svg { color: var(--yellow); animation: sf-pop 0.45s var(--out); }
+.sf-bigphone { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 850; font-stretch: 112%; white-space: nowrap; }
+.sf-bigphone:hover { text-decoration: underline; text-underline-offset: 6px; }
+.sf-where { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 44px; font-weight: 600; }
+.sf-where li { display: flex; align-items: center; gap: 8px; }
+.sf-where a:hover { text-decoration: underline; }
+.sf-survey :focus-visible { outline-color: var(--ink); }
+
+@keyframes sf-up { from { transform: translateY(108%); } }
+@keyframes sf-in { from { opacity: 0; transform: translateY(22px); } }
+@keyframes sf-ring { 0%, 12%, 100% { transform: none; } 2%, 6%, 10% { transform: rotate(-16deg); } 4%, 8% { transform: rotate(16deg); } }
+@keyframes sf-twinkle { 50% { opacity: 0.25; } }
+@keyframes sf-sway { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes sf-blink { 50% { opacity: 0.25; } }
+@keyframes sf-led { 50% { opacity: 0.35; } }
+@keyframes sf-zap { to { stroke-dashoffset: 16; } }
+@keyframes sf-pulse { to { stroke-dashoffset: 5; } }
+@keyframes sf-sweep { from { transform: rotate(-9deg); } to { transform: rotate(8deg); } }
+@keyframes sf-lock { 0% { transform: scale(1.6); opacity: 0; } 22%, 82% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes sf-scan { from { transform: translateY(-10px); } to { transform: translateY(5px); } }
+@keyframes sf-wave { 0%, 100% { opacity: 0; } 35% { opacity: 0.9; } }
+@keyframes sf-tap { 0% { transform: translate(-84px, 26px); opacity: 0; } 25% { opacity: 1; } 60%, 80% { transform: translate(-26px, 6px); opacity: 1; } 100% { transform: translate(-26px, 6px); opacity: 0; } }
+@keyframes sf-breeze { to { stroke-dashoffset: -20; } }
+@keyframes sf-ping { from { transform: scale(0.4); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+@keyframes sf-walk { to { transform: translateY(-1.8px); } }
+@keyframes sf-pop { from { transform: scale(0) rotate(-60deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sf *, .sf *::before, .sf *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .hotel .waves path { opacity: 0; }
+  .hotel .on .waves path { opacity: 0.7; }
+  .hotel .wire-pulse { opacity: 0 !important; }
+}
