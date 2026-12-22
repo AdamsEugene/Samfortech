@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { Header } from "./components/Header";
@@ -13,9 +14,17 @@ import { HomePage } from "./pages/HomePage";
 
 // Main App Component
 const SamfortechWebsite = () => {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[#04090d]">
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
         <Header />
 
         <main className="relative">
@@ -33,7 +42,7 @@ const SamfortechWebsite = () => {
         <Footer />
 
         {/* Scroll to Top Button */}
-        <ScrollToTop />
+        <ScrollToTop scrollY={scrollY} />
       </div>
     </BrowserRouter>
   );

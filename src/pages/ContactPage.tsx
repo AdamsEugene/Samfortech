@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Phone, Mail, MapPin } from "lucide-react";
-import { EMAIL, PHONE, PHONE_HREF } from "../landing/contact";
 
 export const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -55,9 +54,7 @@ export const ContactPage = () => {
                     </div>
                     <div>
                       <div className="text-white font-medium">Phone</div>
-                      <a className="text-gray-300 hover:text-cyan-400" href={PHONE_HREF}>
-                        {PHONE}
-                      </a>
+                      <div className="text-gray-300">+233 XX XXX XXXX</div>
                     </div>
                   </div>
 
@@ -67,9 +64,7 @@ export const ContactPage = () => {
                     </div>
                     <div>
                       <div className="text-white font-medium">Email</div>
-                      <a className="text-gray-300 hover:text-cyan-400" href={`mailto:${EMAIL}`}>
-                        {EMAIL}
-                      </a>
+                      <div className="text-gray-300">info@samfortech.com</div>
                     </div>
                   </div>
 
